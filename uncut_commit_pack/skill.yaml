@@ -1,0 +1,5 @@
+name: "uncut_commit_pack"
+title: "Uncut Commit Pack"
+description: "Pack the Uncut repo's commits into the earliest free valid time slots (re-date them) on a separate branch via the GitHub API, with full rule verification. Never touches main except by an explicitly ordered force push."
+category: "Work and knowledge"
+include_in_prompt: false
