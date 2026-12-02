@@ -68,9 +68,25 @@ Talk with the user about a game they want to register as a gem (原石) on Uncut
 
 - When Japanese development cannot be confirmed at all, say so plainly and keep the card. Do not drop the game yourself.
 
+## Where the workflow lives
+
+- The Uncut site and its discovery workflow live in the private repo Amazingengine-yoshitaka/next-games-passed.
+
+- The workflow file is .claude/workflows/scout-write-jp-undiscovered.js in that repo. Its header holds BASE_GOAL_NOTE and the other notes named below.
+
+- The full add-a-Find procedure lives in .claude/skills/uncut-add-find/SKILL.md in that repo.
+
+- The candidate pool is .claude/skills/uncut-add-find/scout_candidates.tsv in that repo.
+
+- The rejected and stock records live in ops/uncut-add-find/scout-rejected-list.md in that repo.
+
+- The site's list of Finds is src/data/picks.ts in that repo.
+
+- Do not clone that repo or copy its scripts here. Read its text when you need to check a rule, and leave its code alone.
+
 ## Flag the six rejection reasons without deciding
 
-- The source of truth is BASE_GOAL_NOTE in the discovery workflow. It rejects a game for six reasons only:
+- The source of truth is BASE_GOAL_NOTE at the top of the workflow file named above. It rejects a game for six reasons only.
   - The game is not on Steam.
   - The game is not developed in Japan. This is judged by the developer's nationality. The publisher's country does not matter, and a candidate whose Japanese development cannot be confirmed is not taken.
   - The game is not well reviewed on Steam (the review gate).
@@ -92,9 +108,9 @@ Talk with the user about a game they want to register as a gem (原石) on Uncut
 
 ## How the pipeline uses the card
 
-- The candidate goes into the candidate table (候補表), one row per game.
+- The candidate goes into the candidate table (候補表), one row per game. The table is scout_candidates.tsv in the workflow repo named above.
 
-- A candidate check program reads the game's Steam data and decides whether it passes the rules.
+- A candidate check program reads the game's Steam data and decides whether it passes the rules. The program and its rule file are candidate_check.py and find_check_rules.json in .claude/skills/uncut-add-find in that repo.
 
 - Steam numbers (total reviews, positive rate, release date, reviews by language) are taken from Steam itself, across all languages. Nothing is invented: no made-up numbers and no first-person play stories such as "I played 80 hours".
 
@@ -104,7 +120,9 @@ Talk with the user about a game they want to register as a gem (原石) on Uncut
 
 - The site is built and checked, and each game is committed on its own (one game = one commit).
 
-- Rejected games and stock games are written to the rejected and stock sections of the scout ledger (scout-rejected-list.md). The candidate search never picks a game that is in either section. The scheduled cloud job pushes to a separate branch set in its settings, not straight to main.
+- Rejected games and stock games are written to the rejected and stock sections of the scout ledger (scout-rejected-list.md). The ledger is ops/uncut-add-find/scout-rejected-list.md in the workflow repo named above.
+
+- The candidate search never picks a game that is in either section. The scheduled cloud job pushes to a separate branch set in its settings, not straight to main.
 
 - Right now this whole flow runs automatically on a schedule, without the user doing each step. The user's part is mainly to feed good candidates and to make decisions the rules do not cover.
 
