@@ -44,6 +44,13 @@ Review the Uncut repo's recent commits against the user's rule, and produce a fo
 
 - The plan is the deliverable. Executing the fold and the force push happens on the repo's side (the user's own machine or Claude Code there), never from here.
 
+## Branch rewrite (done once, 2026-12-02)
+
+- A fold may also be carried out on a separate branch through the GitHub API only, when the user orders it that way: never on main, never by cloning or running git or the repo's code. Each surviving commit keeps its tree, message, author, and committer, and only its parent is re-linked to the previous surviving commit. The branch is created at the new HEAD; main is untouched.
+- Byte-identity recipe, verified: pass dates with the +09:00 offset, and end each message with a newline. The API's JSON responses strip the trailing newline, so passing the message as returned changes the SHA. With this recipe, a commit whose parent is unchanged reproduces its original SHA exactly.
+- Verify before and after: the window must still match the review (no new commits, no changed counts); the date rule must have 0 violations; the new HEAD's tree must be identical to main HEAD's tree; the compare must show ahead by the survivor count and behind by 0.
+- Whether the branch ever becomes main is a separate decision, and it needs a force push.
+
 ## What this skill never does
 
 - Never clone, check out, or open the Uncut repo in an editor. Never run git or any command inside it. Never run its scripts, hooks, or workflow.
