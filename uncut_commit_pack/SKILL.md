@@ -13,7 +13,7 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 ## The source of truth
 
 - All rule values live in `commit_date_rules.json` in the Uncut repo. Read that file live through the GitHub API every time you pack, and use its values to decide what is valid. Never copy its values into this skill or any other file.
-- The fields to read are the timezone offset, the date digital root, the good-day definition, the time digit-sum divisor, the excluded hours, the minute step, the repdigit allowance, the excluded minutes, the second value, the order rule, the content-date check, and the future check. Implement the validity test from those live values, not from memory.
+- The fields to read are the timezone offset, the date digital root, the good-day definition, the time digit-sum divisor, the excluded hours, the minute step, the repdigit allowance, the excluded minutes, the second value, the order rule, and the content-date check. Implement the validity test from those live values, not from memory.
 
 ## The packing algorithm
 
@@ -32,7 +32,7 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 
 ## Verify before anything is pushed
 
-- Date rule: every packed date satisfies the live-read rules, the dates are strictly increasing, none is in the future, and author equals committer for each commit.
+- Date rule: every packed date satisfies the live-read rules, the dates are strictly increasing, and author equals committer for each commit. A packed date after real time is not a violation (see the last section).
 - Content-date check: for each packed commit, look at its added lines (its diff against its new parent, which is the original commit's added lines plus any folded bookkeeping lines). A date in an added line that is after the new commit date is a violation, unless the live-read rules exclude it (excluded paths, excluded lines, or the non-work-date markers). Read those exclusions live from the rules file and apply them. If any packed commit violates this check, stop and report which commit and which line. Do not push.
 - Final tree: the new HEAD's tree must be identical to main HEAD's tree.
 - Compare: the new branch must be ahead by the survivor count and behind by 0 against the base parent.
@@ -59,5 +59,5 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 
 - Never re-date a commit to a slot that fails the live-read rules, even if the user names the slot. Report the failure instead.
 - Never substitute a packing you worked out for the one the user ordered. When blocked, propose candidates and wait for the user's choice.
-- Never pack past real time. If the next valid slot would be after real time, stop and report it.
+- Future dates are allowed. The user decided on 2026-12-03 that a future-dated commit is fine: a packed date after real time is not a violation and never a reason to stop or report. Worked note: the next valid date after 2026-11-25 is 2026-12-15, which is after real time at that point; use it as it falls.
 - Never edit the repo's files, candidate table, or picks.ts from here. Packing moves commit datetimes only.

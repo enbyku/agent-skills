@@ -28,7 +28,7 @@ Review the Uncut repo's recent commits against the user's rule, and produce a fo
 
 ## Check the date rule
 
-- Read `commit_date_rules.json` live through the GitHub API (`.claude/skills/uncut-add-find/commit_date_rules.json` in the same repo). Use its values to check each commit: date digit root, good day, time digit sum, excluded hours, minute step or repdigit, excluded minutes, second, author equal to committer, strictly after the previous commit, and not in the future.
+- Read `commit_date_rules.json` live through the GitHub API (`.claude/skills/uncut-add-find/commit_date_rules.json` in the same repo). Use its values to check each commit: date digit root, good day, time digit sum, excluded hours, minute step or repdigit, excluded minutes, second, author equal to committer, and strictly after the previous commit. A commit date after real time is not a violation: the user decided on 2026-12-03 that future-dated commits are fine.
 
 - Report how many commits violate the date rule, with the reason for each violation. Do not restate the rule's values in your report beyond what is needed to name the violated check.
 
