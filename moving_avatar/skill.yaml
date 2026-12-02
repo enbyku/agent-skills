@@ -1,0 +1,5 @@
+name: "moving_avatar"
+title: "Moving Avatar"
+description: "Make a moving avatar from an original image while keeping its outfit and chest unchanged."
+category: "Work and knowledge"
+include_in_prompt: false
