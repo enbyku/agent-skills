@@ -1,0 +1,5 @@
+name: "uncut_commit_review"
+title: "Uncut Commit Review"
+description: "Review the Uncut repo's recent commits against the new-title-or-new-feature rule and the commit-date rule, and produce a fold plan for the bookkeeping-only ones. Reads only; never edits the repo."
+category: "Work and knowledge"
+include_in_prompt: false
