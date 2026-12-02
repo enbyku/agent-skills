@@ -20,7 +20,7 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 - Read the window: the surviving commits in order, oldest first, and the base parent (the commit before the window). Confirm main has not moved since the window was read; if it has, stop and re-read.
 - Walk forward one minute at a time from the start datetime. A datetime is a candidate when it satisfies every live-read rule: the date's digital root, a good day, the time digit sum, no excluded hour, a minute on the step or a repdigit minute, no excluded minute, and second zero.
 - A candidate is usable when it is strictly after the previous packed date (or the base parent's date, for the first one) and no commit outside the window already uses it. Take the first usable candidate for each commit, in order.
-- The content-date floor: a commit cannot be packed earlier than the latest date in its own added lines (after applying the live-read exclusions). Compute that floor first, from the commit's added lines against its new parent, and never place the commit on a day before the floor. If the floor forces a later day, the following commits pack after it in order. Worked example from 2026-12-03: two commits could not go to September because their added lines carry November work dates (a stock date of 2026-11-25 in the rejected list and a config line, and a test seed stamp of 2026-11-01), so 15 commits packed onto 09-09 (01:44-10:35) and the remaining 12 onto 11-25 (00:00-07:11).
+- The content-date floor: a commit cannot be packed earlier than the latest date in its own added lines (after applying the live-read exclusions) without violating the content-date check. Compute each commit's floor from its added lines against its new parent. Packing every commit at or after its floor, each to the earliest usable slot, gives the floor packing — one candidate packing, not an automatic fallback. If the packing the user asked for would place a commit before its floor, that packing is blocked; do not switch to the floor packing on your own. Follow the blocked procedure below and let the user choose. Worked example from 2026-12-03: two commits could not go to September because their added lines carry November work dates (a stock date of 2026-11-25 in the rejected list and a config line, and a test seed stamp of 2026-11-01), so the floor packing put 15 commits onto 09-09 (01:44-10:35) and the remaining 12 onto 11-25 (00:00-07:11).
 - Worked example from 2026-12-02: starting at 09-09 00:00, the first free valid slot is 01:44. The earlier valid slots are already taken by commits before the window: 00:00, 00:45, and 01:35. The next valid slot after 01:35 is 01:44, and it is free.
 
 ## What a new commit keeps
@@ -38,6 +38,17 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 - Compare: the new branch must be ahead by the survivor count and behind by 0 against the base parent.
 - Lease: main must still be the HEAD the branch was built from, checked immediately before any push to main.
 
+## When the packing is blocked: propose other candidates
+
+- A packing is blocked when it cannot satisfy the checks above (most often the content-date check), or when carrying it out would need a content change. When that happens, stop, report exactly which commit and which line blocks it, and do not improvise a different packing and push it. The packing the user ordered is the only one you may build toward a push.
+- Instead, work out the other candidate packings, verify each one the same way, and present them for the user to choose:
+  - The floor packing: every commit at or after its floor, each to the earliest usable slot. Rule-clean by construction; it may leave some commits on a later day than the user asked for.
+  - A content-change packing: change the blocking dates in the content (for example a record date such as a stock date) to the commit date, then pack as asked. This changes the tree, so it is a different kind of candidate, and it is valid only if every changed date stays true. Before proposing it, check each affected record against the fact it records: a stock date moved earlier must not be earlier than the game's release date (read the release date from Steam), because a game cannot have been stocked before it was released. If any record would become false, this candidate is invalid for that line; report that, and do not present the candidate as clean.
+  - A partial packing: pack only the commits that can move cleanly, and leave the blocked commits, and everything after them, at their current dates.
+  - No packing: leave the history as it is, or return main to a named earlier state.
+- Present each candidate with what it changes, its verification result, and its cost: which commits stay late, which content changes, which checks still fail. Wait for the user to name a candidate. Build only the chosen one, on a branch, and push it to main only when the user orders that push.
+- A fixture date inside a test file (for example a seed timestamp) is content too. Changing it follows the same candidate procedure; check first that no test hardcodes its value.
+
 ## Where the work happens
 
 - Build the packed chain on a separate branch through the GitHub API only. Never clone the repo, never check it out, never run git or any command inside it, never run its scripts, hooks, or workflow.
@@ -47,5 +58,6 @@ Pack the Uncut repo's commits into the earliest free valid time slots (re-date t
 ## What this skill never does
 
 - Never re-date a commit to a slot that fails the live-read rules, even if the user names the slot. Report the failure instead.
+- Never substitute a packing you worked out for the one the user ordered. When blocked, propose candidates and wait for the user's choice.
 - Never pack past real time. If the next valid slot would be after real time, stop and report it.
 - Never edit the repo's files, candidate table, or picks.ts from here. Packing moves commit datetimes only.
