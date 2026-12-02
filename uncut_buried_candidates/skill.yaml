@@ -1,0 +1,5 @@
+name: "uncut_buried_candidates"
+title: "Uncut Buried Candidates"
+description: "Propose buried game candidates for Uncut: older, well-reviewed but undiscovered Japanese games on Steam that were never dug up, verified and presented as cards for the user to choose from. Information only; never edits the Uncut repo."
+category: "Work and knowledge"
+include_in_prompt: false
