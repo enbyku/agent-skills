@@ -1,0 +1,5 @@
+name: "uncut_find_intake"
+title: "Uncut Find Intake"
+description: "Talk with the user about a buried Japanese game (a gem) they want to register as an Uncut Find, and collect the facts the discovery pipeline needs, without editing the Uncut repo."
+category: "Work and knowledge"
+include_in_prompt: false
