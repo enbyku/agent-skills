@@ -1,0 +1,5 @@
+name: "avatar_edit"
+title: "Avatar Edit"
+description: "Change an avatar or character's hair colour or accessories without changing the face, outfit, or chest."
+category: "Work and knowledge"
+include_in_prompt: false
