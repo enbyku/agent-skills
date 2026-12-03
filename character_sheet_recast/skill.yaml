@@ -1,0 +1,5 @@
+name: "character_sheet_recast"
+title: "Character Sheet Recast"
+description: "Change every appearance of a character in a character sheet to a new look, one panel at a time, and reassemble the sheet in its original layout."
+category: "Work and knowledge"
+include_in_prompt: false
