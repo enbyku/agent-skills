@@ -72,6 +72,28 @@ surface" as a miss.
   decided design explicitly), age, camera fixedness, background
   consistency from the first frame.
 
+## The outfit-asset pipeline (verified 2026-12-07 22:07)
+
+When a video keeps "fixing" an outfit back to the role's proper dress
+code (a weather presenter's neckline closing up take after take), stop
+asking the video to invent the clothes. Decide them in a still first:
+
+1. Generate/edit a **still** of the character already wearing the exact
+   outfit (the still step accepts outfits the video step keeps closing).
+   A costume framing helps the still itself: "the TV station's costume
+   for this segment" opened a neckline that "open neckline" alone had
+   only half-opened.
+2. Generate the video **referencing that still**, with the outfit held
+   "exactly as in the image". The video follows the decided asset
+   instead of re-deciding the clothes under role norms — the open
+   neckline survived the whole take.
+3. The same ceiling applies to the body: if the still's body is slim and
+   the top loose, embodiment text in the video cannot exceed the asset.
+   Put the size measures into the **still** generation too, then film.
+
+The user's formulation: the still-maker and the video-maker are the
+same system, so what the still approved, the video can carry.
+
 ## Standing rules that interact
 
 - Never put the user's instruction text verbatim into a video prompt —
