@@ -94,6 +94,29 @@ asking the video to invent the clothes. Decide them in a still first:
 The user's formulation: the still-maker and the video-maker are the
 same system, so what the still approved, the video can carry.
 
+## News-video application and inner-state dosage (verified 2026-12-07, shark takes)
+
+The outfit-asset pipeline also works through a multi-panel reference
+sheet: edit only the FULL BODY and COLLAR panels of the character's
+exact-crop sheet (FACE and HAIR panels stay original exact crops), then
+film with the plain line "her outfit and body exactly as in the sheet".
+The sheet carried the open-neckline top and the body through the take.
+
+- An outfit-only edit of the full-body view silently normalises the
+  bust back to the standard body, even when nothing else was asked to
+  change. State the size directly in the sheet edit itself (the stills
+  method above) and check the bust in the edited view BEFORE assembling
+  the sheet; a sheet assembled from a normalised view caps every video
+  made from it.
+- Inner-state wording has a dosage limit in video prompts. The full
+  stack (bust, tight fit, beauty, the curve of her chest) was refused,
+  and so was a single line about being conscious of the tight outfit.
+  What passed, and visibly raised the take's quality (user verdict:
+  quality way up), was ONE inner-state line added on its own — she is
+  inwardly conscious of her own beauty, surface calm throughout. Rule:
+  add inner-state elements one at a time, starting from the beautiful
+  end; do not stack the bust / tight-fit lines into the same prompt.
+
 ## Standing rules that interact
 
 - Never put the user's instruction text verbatim into a video prompt —
