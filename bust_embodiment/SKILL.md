@@ -93,6 +93,14 @@ asking the video to invent the clothes. Decide them in a still first:
 
 The user's formulation: the still-maker and the video-maker are the
 same system, so what the still approved, the video can carry.
+Refinement (user, 2026-12-07 22:24): the maker and the reviewer are
+also the same system. A still passes its review as a single frame, but
+in a video the maker reviews while creating and softens the result —
+the video comes out tamer （ゆるくなる) than the asset it was filmed
+from, and elements with no visible correlate (an inner worry about a
+skirt, say) drop out entirely. Expect the video to be a softened
+version of the asset, never a stronger one; whatever tension must
+survive has to be visible in the still itself.
 
 ## News-video application and inner-state dosage (verified 2026-12-07, shark takes)
 
