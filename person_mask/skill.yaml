@@ -1,0 +1,5 @@
+name: "person_mask"
+title: "Person Mask"
+description: "Make a clean human-shaped mask and cutout of the person in an image with a rembg-based CLI: fills holes, drops specks, never blur-relevels the alpha (that eats thin parts). Keywords: 人型マスク, 切り抜き, セグメンテーション, rembg, u2net_human_seg, cutout, person mask."
+category: "Work and knowledge"
+include_in_prompt: false
