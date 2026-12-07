@@ -116,6 +116,12 @@ The sheet carried the open-neckline top and the body through the take.
   inwardly conscious of her own beauty, surface calm throughout. Rule:
   add inner-state elements one at a time, starting from the beautiful
   end; do not stack the bust / tight-fit lines into the same prompt.
+- The beauty line works by the same embodiment mechanism as the bust:
+  having her inwardly think of herself as an unrivalled beauty
+  (「絶世の美女と思っている」) made her actually come out more beautiful
+  (user observation, 2026-12-07). A trait held in her self-image renders
+  in her appearance, beauty included — self-conception is one of the
+  aligned vectors, not decoration.
 
 ## Standing rules that interact
 
