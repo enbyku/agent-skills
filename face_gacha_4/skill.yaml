@@ -1,0 +1,5 @@
+name: "face_gacha_4"
+title: "4枚ガチャ（候補画像を4枚並べて選んでもらう）"
+description: "Pull 4 candidate images at once with the hosted generator for the user to choose from: shared prompt-word stack for all four, at most one varying word per candidate (labelled), aspect ratio unified (2:3 typical), every file's real size checked with PIL before presenting, never resize/pad afterwards to fake a size, state the tool's limits (no exact pixel sizes, 4 images per request) up front. Material is always frameless (no card frame, UI or text). Every candidate is presented with an attribute and an eroge-usable 悩み/concern as metadata. For cutout-bound material the background is a solid complementary colour absent from the character's own colours (usually a green screen, blue screen when green does not fit), so the cutout stays easy. Keywords: 4枚, ガチャ, 顔選び, 候補, 次の乱数, 4枚出す, グリーンバック, ブルーバック, 補色, 属性, 悩み."
+category: "Work and knowledge"
+include_in_prompt: false
