@@ -1,0 +1,5 @@
+name: "gacha_ig_publish"
+title: "ガチャ→Instagram公開（完成セットをIGへ出す）"
+description: "Take a finished face_gacha_4 set (face + full-body pair) through to publishing on Instagram: user picks the set and single-vs-carousel, prepare a separate 4:5 (1080x1350) publish copy without touching the originals, draft a caption with hashtags and an AI-generated note for the user's approval, verify the linked IG account via instagram-cli accounts, then post-feed only on the user's explicit go for that specific post. Account creation is out of scope (the user handles the account separately); posting stays on hold by default. Keywords: IG, Instagram, 公開, 投稿, カルーセル, キャプション, ガチャ."
+category: "Work and knowledge"
+include_in_prompt: false
