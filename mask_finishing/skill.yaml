@@ -1,0 +1,5 @@
+name: "mask_finishing"
+title: "Mask Finishing"
+description: "Finish an automatic person/skin mask to hand-crafted precision: BiSeNet probability contests per crop, colour gates measured on the image, explicit protect sets (hair, cloth, leg-gap wedge never hole-filled), region-by-region add/subtract, a full untinted-component inventory with zoomed crops, and eye verification before claiming done. Keywords: マスク仕上げ, 塗り漏れ, 輪郭, 色ゲート, 隣接判定, 丁寧, mask finishing, skin mask."
+category: "Work and knowledge"
+include_in_prompt: false

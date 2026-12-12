@@ -1,0 +1,23 @@
+name: comfyui_conditioning_diagnosis
+title: ComfyUI conditioning diagnosis for skin state changes
+description: Diagnose repeated ComfyUI skin colour and sheen failures by questioning the conditioning shape before tuning prompt and sampler variables, for BrushNet, inpainting and img2img body state work.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 33c729d8
+  - e2fd223f
+  - edb238fe
+  - '78024976'
+  - 92b4c9f3
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, ComfyUI skin state tasks that hit a filmed or incoherent colour result switch conditioning path within three trials and reach a pass or pass with notes, with no run of five or more same shape failures spent on prompt, negative, seed or denoise tuning. If no relevant task occurs, the result is inconclusive and the skill stays.
+    window_days: 30
+  needs_review: false
+  rationale: The twintail tanned and oil line failed 17 consecutive times (33c729d8) with a grey olive film and white band that stayed invariant across denoise, negative prompt, prompt, mask, LoRA and seed changes, and a false BlendInpaint diagnosis (e2fd223f) had to be corrected (edb238fe). The fix was conditioning shape, not wording. Removing BrushNet and generating the whole chest crop as img2img at denoise 0.5 with strap pixels erased from the canvas and protection by merge alpha only passed as v76, tanned oil passed at denoise 0.2, and P0 brown oil v9 passed after switching BrushNet to InpaintModelConditioning. The user twice told the agent to remember the method (78024976, 92b4c9f3). It is recorded in memory and project notes but no existing skill covers it. Skill search shows mask_finishing covers mask precision and person_mask covers cutouts, neither covers conditioning diagnosis, so a distinct discoverable skill is the right vehicle. The one managed skill, civitai_lora_acquisition, is still inside its measurement window and is left untouched. Chunk 3 failures are mostly device offline cron pauses and bare tool failures with no mechanism detail, so they support no further proposal.
+  review_after: 2027-01-10T05:08:40.737219+00:00
+  reviewed_at: 2026-12-11T05:08:40.737219+00:00
+  run_id: sirun_577d8e81792d432c8112c33421d2e070

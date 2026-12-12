@@ -1,0 +1,5 @@
+name: "esunoentame_site"
+title: "Sのエンタメ サイト確認"
+description: "esunoentame.com のサイト「Sのエンタメ」を開いて、現在の状態や記事を確認して報告する時に使う。"
+category: "Work and knowledge"
+include_in_prompt: false

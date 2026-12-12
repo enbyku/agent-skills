@@ -1,0 +1,30 @@
+name: civitai_lora_acquisition
+title: Civitai LoRA acquisition and license screening
+description: Acquire Civitai LoRAs for the production line with license screening, hash verification and one variable trials when the user asks to find or place a LoRA.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:49880f74-8e5f-4c0a-8b9e-f4255aa533ff
+  - message:assistant-msg-acff3d05-43da-4588-b9f6-6a30325fb30d
+  - message:9ab514b5-233f-49ca-8982-53f32688b503
+  - message:assistant-msg-042f028a-ec78-4a6b-91a5-6c98e9c5a1f2
+  - message:2d947b79-1453-49ee-ae8a-97ea68b0d6d3
+  - message:assistant-msg-0088efe5-74ee-4151-a91d-e0980a8dc8f9
+  - message:assistant-msg-065f0d6b-9438-4b40-82f4-9aef7223cbce
+  - message:assistant-msg-04d39482-1170-4b17-842d-dcc1022ad8c3
+  - message:assistant-msg-298f5fbb-d726-4081-84ef-1bc4aa612e54
+  - message:assistant-msg-1a1e2a17-91ba-4e92-84cc-8f4ee524d445
+  - message:1660ced3-700e-4904-9d0b-9f21f5582212
+  - message:assistant-msg-d8eab283-8f53-aff8-cf32-c6d2976dacd7
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, Civitai LoRA acquisition tasks record license screening and hash verification before placement, present model and download URLs together, and show no repeat correction for missing URLs or unscreened licenses in the transcript window.
+    window_days: 30
+  needs_review: false
+  rationale: 'In the 2026-12-06 evidence window the same Civitai workflow succeeded repeatedly across about ten LoRAs: API scan filtered to SD1.5 plus Image commercial use (message:49880f74-8e5f-4c0a-8b9e-f4255aa533ff, message:assistant-msg-acff3d05-43da-4588-b9f6-6a30325fb30d), JAPAN collection scan of 600 results filtered to 136 SD1.5 plus Image candidates ranked by downloads (message:9ab514b5-233f-49ca-8982-53f32688b503, message:assistant-msg-042f028a-ec78-4a6b-91a5-6c98e9c5a1f2), unauthenticated download with official hash verification and license separation (message:assistant-msg-065f0d6b-9438-4b40-82f4-9aef7223cbce, message:assistant-msg-04d39482-1170-4b17-842d-dcc1022ad8c3), and one variable trials at author strength (message:1660ced3-700e-4904-9d0b-9f21f5582212, message:assistant-msg-d8eab283-8f53-aff8-cf32-c6d2976dacd7). One recorded waste was ranking without URLs, which the user had to correct (message:2d947b79-1453-49ee-ae8a-97ea68b0d6d3, message:assistant-msg-0088efe5-74ee-4151-a91d-e0980a8dc8f9). Skill search and connector search found no existing Civitai or ComfyUI skill or connector covering this method, and the loop manages no learned skills yet, so a new managed skill codifies the proven sequence without duplicating an existing document. The skill fixes the filter order, URL together presentation, hash verification, Mac placement confirmation via the loader list, and one variable trial discipline that the transcripts show working.'
+  review_after: 2027-01-05T05:08:40.531191+00:00
+  reviewed_at: 2026-12-06T05:08:40.531191+00:00
+  run_id: sirun_69e096bb8b7449b3850ca4287e465e60

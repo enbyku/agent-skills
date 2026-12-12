@@ -1,0 +1,5 @@
+name: "youtube_open"
+title: "YouTube を開く"
+description: "Muse のブラウザで YouTube を開いてユーザーが操作できる状態にしたり、動画を探して報告したりする時に使う。"
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "img_direct"
+title: "muse キーワードで media subagent へ絵の制作依頼"
+description: "Direct image-production requests to the hosted media subagent, triggered by the keyword muse (changed from img on 2026-12-12) at the start of the user's message, in chat or in Discord #muse-media-subagent. The text after muse is the prompt itself and is passed verbatim with no envelope, greeting, or speech-bubble framing; it is a production request, not letter writing. Fresh generation by default, snapshot resume only when the prompt refers to the previous picture. Keywords: muse, img, media subagent, 制作依頼, プロンプト, 直接."
+category: "Work and knowledge"
+include_in_prompt: false

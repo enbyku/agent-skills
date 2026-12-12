@@ -1,0 +1,24 @@
+name: generated_media_prepresentation_qc
+title: Generated Media Pre-Presentation QC
+description: Check generated images and videos against the brief before presenting them, covering identity, age, sequence order, readable labels, gaze, and set unity. Use before showing a generated still, image set, or clip for approval, except verbatim pass-through requests which are shown as-is.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:0b31098e-18d3-4ebc-a5f0-935201413700
+  - message:34aa2ba5-b3c0-4d05-a7da-4f630125335c
+  - message:7130f18f-0ae7-481b-8029-59a32fc12824
+  - message:c9cee4a0-7c32-4b3e-9545-833f17b82adf
+  - message:ed6ec1ed-7151-4fa0-9647-76e9c15fd45b
+  - message:3d909551-c637-49a2-9355-da1adab07cc0
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 days after install, generated still, set, and clip presentations show the invariants checked before presenting, with no user first catch of an obvious identity break, wrong age band, reversed sequence order, unreadable subject label, unbriefed gaze drift, or broken set unity. If no relevant presentation occurs, the result is inconclusive and the skill stays.
+    window_days: 30
+  needs_review: false
+  rationale: In this window the user repeatedly caught obvious defects first across different kinds of generated media. A line only career diagram read as a gold price chart (message:0b31098e-18d3-4ebc-a5f0-935201413700), an outfit change broke identity (message:34aa2ba5-b3c0-4d05-a7da-4f630125335c), a presenter aged out of the brief (message:7130f18f-0ae7-481b-8029-59a32fc12824), pointing ran in reverse order and the user protested being made the QC (message:c9cee4a0-7c32-4b3e-9545-833f17b82adf), and one image in a same woman set broke unity with a silhouette changing prop while the gaze drifted downcast (message:ed6ec1ed-7151-4fa0-9647-76e9c15fd45b). An abstractly described character also drifted to a generic version because silhouette and affect were missing from the feature points (message:3d909551-c637-49a2-9355-da1adab07cc0). Skill search found QC guidance fragmented inside task specific skills such as face_gacha_4, shiro_video_making, and joshiana_kenkyujo_video, with no cross cutting pre presentation gate, and the two managed skills are still inside their measurement windows. One managed skill that writes invariants before generating, separates reference roles, and inspects the actual output full size or as a time ordered frame strip addresses the shared mechanism without duplicating a task specific workflow. Verbatim pass-through requests are exempt from invariant writing and automatic fixing, and task-specific skills take precedence where they define presentation handling.
+  review_after: 2027-01-11T05:20:35.411341+00:00
+  reviewed_at: 2026-12-12T05:20:35.411341+00:00
+  run_id: sirun_c817f3f09ee945fb8310f2cc748753ce

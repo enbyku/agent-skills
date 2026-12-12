@@ -1,0 +1,5 @@
+name: "place_gacha_4"
+title: "場所ガチャ（背景・舞台を4枚並べて選んでもらう）"
+description: "Pull 4 background/stage images (NO people — the hosted generator is weak at reproducing a chosen person; people are built by the proper pipeline and composited) for the user to choose from: one varying element per candidate (labelled), aspect ratio unified (2:3 typical), real sizes checked with PIL before presenting, never resize afterwards, generated in-image text flagged as unusable in products. Keywords: 背景, 舞台, 場所, スタジオ, 4枚, ガチャ."
+category: "Work and knowledge"
+include_in_prompt: false
