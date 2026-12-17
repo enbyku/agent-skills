@@ -122,7 +122,7 @@ Talk with the user about a game they want to register as a gem (原石) on Uncut
 
 - Rejected games and stock games are written to the rejected and stock sections of the scout ledger (scout-rejected-list.md). The ledger is ops/uncut-add-find/scout-rejected-list.md in the workflow repo named above.
 
-- The candidate search never picks a game that is in either section. The scheduled cloud job pushes to a separate branch set in its settings, not straight to main.
+- The candidate search never picks a game that is in either section. The scheduled job (`uncut-add-find-hourly`) commits straight to main by fast-forward only, never force-push, after re-reading main's ref and aborting if HEAD moved (lease check). This is the current, user-ordered route; there is no separate-branch step.
 
 - Right now this whole flow runs automatically on a schedule, without the user doing each step. The user's part is mainly to feed good candidates and to make decisions the rules do not cover.
 

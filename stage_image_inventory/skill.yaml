@@ -1,0 +1,4 @@
+name: stage_image_inventory
+title: 網羅的な画像の洗い出し
+description: 同人ゲームの段階画像を全セル・全ルート・露出ラダー・脱がし元・分担・順序まで網羅的に洗い出す
+category: production

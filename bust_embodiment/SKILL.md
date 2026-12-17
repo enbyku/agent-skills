@@ -186,3 +186,22 @@ medium — the asset's body is the ceiling.
   specify silent / no dialogue unless lines are ordered.
 - One fresh pass by the ordered method; on failure stop and report
   instead of improvising a workaround.
+
+## Upward-protruding shape: small, high, conical (reference observation 2026-12-14)
+
+The user pointed at four 八掛うみ works (ABF-270, ABF-109, ABF-079,
+ABW-349) as the shape he wants to express: breasts protruding upward,
+without being large. Observed on jackets/samples: small, shallow cones;
+the bust sits high on the torso; tips point forward to slightly up and
+come to a point; the upper slope from collarbone to tip is straight to
+weakly convex (no round upper-pole volume); the underside is short and
+shallow with almost no sag or under-breast crease. The upward look is
+mostly position + pointed tip + posture (chest out, back lightly arched,
+shoulders back or arms raised) + slightly low camera + thin fitted top —
+not volume defying gravity. Leaning forward makes the tips follow
+downward, so specify the posture with the shape rather than fixing the
+bust upward alone. Avoid: large bust, round hemisphere, strong upper-pole
+fullness, deep cleavage, teardrop sag, padded-cup roundness. This is a
+different target from the large-bust embodiment above: small, light, high,
+pointed.
+User clarification same day: the core is 「ちくびが斜め上に向いている系」 — the nipples themselves pointing diagonally upward. The nipple axis, not only the bust cone, aims up-forward; the straight upper slope and the nipple direction line up, which is what reads as protruding upward.

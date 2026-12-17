@@ -1,0 +1,27 @@
+name: remote_service_deployment
+title: Remote Service Deployment
+description: Deploy or update a service on a user-operated remote computer without rediscovering file placement, startup, restart, or verification routes.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - cad58aad
+  - e1ea0a31
+  - 0e57efa2
+  - assistant-msg-c6808db5
+  - ce7dc644
+  - 7180c902
+  - bd21d013
+  - 6a53a1f3
+  - assistant-msg-e61789ab
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: During the window, every remote home-service deployment or configuration change starts from the recorded placement, execution, and verification routes without rediscovery, needs at most one user-run command per change when no execution route exists, changes externalised settings without a rebuild or restart where the service supports it, and verifies every affected port. If no such task occurs, the result is insufficient evidence rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: The evidence shows a reusable deployment method was missing rather than a single host fact. The user suggested an SMB list in cad58aad, asked in e1ea0a31 why no SMB manual, skill, or trial record existed, and said in 0e57efa2 that a past self had it made and forgot it. The work then required a separate Compose overlay because the real base file could not safely be overwritten, with the procedure memo recorded in assistant-msg-c6808db5. Compose command variants in ce7dc644 and 7180c902 exposed the explicit base-file requirement. Later, bd21d013 showed the cost of restart rediscovery and 6a53a1f3 directed that voice matters be removed from code and passed externally, which assistant-msg-e61789ab implemented for reference voice, caption, seed, and reading table. Skill and connector searches found no existing remote deployment, SMB placement, Compose overlay, or externalised-config skill, and the Tailscale connector covers private TCP reachability only. This skill captures the reusable route-mapping, overlay, external-configuration, single-command, and port-verification method while leaving host facts in local notes.
+  review_after: 2027-01-12T05:08:41.670377+00:00
+  reviewed_at: 2026-12-13T05:08:41.670377+00:00
+  run_id: sirun_1d370647c7ba493c884c71aaa3646f28

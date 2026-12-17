@@ -1,0 +1,30 @@
+name: media_prompt_iteration
+title: Media Prompt Iteration
+description: Iterate non-verbatim hosted image and video generation prompts without losing the settled recipe, by starting fresh, preserving ordered terms, making minimal additions, and verifying the reference before sending.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:13078652-a2eb-4a10-bd0f-dec039b73a15
+  - message:3c8e483a-082d-4f94-b4cc-ae181f628bf3
+  - message:78251c83-0305-4c15-8386-189e7567b297
+  - message:5f960c5a-d17d-4cb2-b037-d54887384210
+  - message:c5984ed7-239b-4e22-b1d8-29beb7c07540
+  - message:ae853282-14bc-4ec7-816a-2fd673a09b55
+  - message:63e25608-a3ca-41cc-bb12-0fbdade34268
+  - message:a2752309-e3a4-47d6-9b42-b77ab07eda18
+  - message:efd4813e-0bc3-4995-83b1-c6c1dc670d5c
+  - message:fe16b812-fdf5-414a-8cdc-2234322125de
+  - message:3d7247e3-81f8-4069-8f5a-2e2e7cc438b0
+  - message:2fe3b1eb-f5fb-40c5-bea5-5994aba39633
+  measurement:
+    proxy_metric_id: media_generation_user_correction_rate
+    success_criterion: Over the window, with at least 10 hosted image or video generations, user corrections about prompt form, dropped core wording, softened ordered terms, wrong reference, or continuing a failed attempt total no more than 2, down from the roughly 8 such corrections in the 2026-12-13 to 2026-12-14 evidence window.
+    window_days: 14
+  needs_review: false
+  rationale: 'The densest failure cluster in the window is media generation prompt handling, not tool availability. The user corrected continuing from a failed attempt instead of starting fresh (message:13078652-a2eb-4a10-bd0f-dec039b73a15), an unbidden softening of an ordered term (message:3c8e483a-082d-4f94-b4cc-ae181f628bf3), missing request framing (message:78251c83-0305-4c15-8386-189e7567b297), missing core trait wording (message:5f960c5a-d17d-4cb2-b037-d54887384210), and explanatory paragraphs replacing the compact form that had worked (message:c5984ed7-239b-4e22-b1d8-29beb7c07540). A minimal addition to existing wording then succeeded (message:ae853282-14bc-4ec7-816a-2fd673a09b55). Wrong references were attached twice (message:63e25608-a3ca-41cc-bb12-0fbdade34268, message:a2752309-e3a4-47d6-9b42-b77ab07eda18) and style specification plus attachment were missed (message:efd4813e-0bc3-4995-83b1-c6c1dc670d5c). Existing skills do not cover this process: img_direct covers verbatim pass through requests, bust_embodiment covers embodying one trait, and generated_media_prepresentation_qc covers checking output after generation and is still inside its measurement window. This skill codifies only the general iteration discipline of retrieving the settled recipe, starting fresh, preserving ordered terms, minimal additions, and verifying the reference before sending. Its scope section exempts verbatim muse and img_direct pass-through requests, defers to task-specific skills such as bust_embodiment, shiro_video_making, and face_gacha_4 and to generated_media_prepresentation_qc for post-generation checks, and states that start-fresh does not override prescribed edit-forward or snapshot-resume flows. On 2026-12-16 the user again caught an abbreviated form of the settled request (message:3d7247e3-81f8-4069-8f5a-2e2e7cc438b0) and questioned whether the reference photo had been attached at all (message:2fe3b1eb-f5fb-40c5-bea5-5994aba39633), so the skill now states the settled form goes whole and unabbreviated and the attachment is confirmed in the sent record before it is claimed.'
+  review_after: 2026-12-28T05:09:53.941210+00:00
+  reviewed_at: 2026-12-14T05:09:53.941210+00:00
+  run_id: sirun_c20a7a7295324f1d98627e2d877f0446

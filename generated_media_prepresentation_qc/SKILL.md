@@ -38,6 +38,8 @@
 
 - Change one variable per retry when the cause is unclear. Keep the seed and the passing invariants fixed while you isolate the defect.
 
+- Sweep sibling surfaces after correcting a label, panel, or shared asset. Check every thumbnail, cover, title card, and still that reuses the same asset or wording, fix the same defect there in the same pass, and verify each surface before presenting any of them.
+
 - Keep the frame strip or side by side comparison you checked. Report what you verified and what remains unverified instead of a bare pass claim.
 
 - Leave the final taste judgment to the user. Do not make the user the first person to catch an obvious identity, age, order, label, gaze, or unity defect.

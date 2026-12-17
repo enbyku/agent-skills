@@ -26,9 +26,9 @@
 
 ## Place the file and confirm arrival
 
-- Tell the user the exact Mac placement path for the file, such as ~/yume-stories/comfyui/models/loras/, and note that the user places it there.
+- Placement branches by machine. win-gpu (current main line): place through the uploader route into its ComfyUI loras folder, then confirm via its LoraLoader / object_info list. yume (Mac, intentionally not started because it is heavy): only when the target needs yume, tell the user the exact Mac placement path, such as ~/yume-stories/comfyui/models/loras/, note that the user places it there, and check the yume LoraLoader list once yume is running. Do not treat yume being unreachable as an incident.
 
-- Check the yume LoraLoader list through the API route the user already uses, and report which files have arrived and which are still missing.
+- Report which files have arrived on the target machine and which are still missing.
 
 - Do not claim a file is placed until the loader list shows it, and name the missing files plainly.
 

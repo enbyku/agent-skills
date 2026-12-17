@@ -1,6 +1,6 @@
 # Character Sheet Recast
 
-Change a registered character's design — outfit, proportions, hair, accessories — on a single image or across a whole character sheet, keeping everything the user did not name exactly as the original. This is the one skill for character design changes: it carries the full method for both scopes and needs no other skill to run.
+Change a registered character's design — outfit, proportions, hair, accessories — on a single image or across a whole character sheet, keeping everything the user did not name exactly as the original. This is the canonical skill for character design changes: it carries the full method for both scopes and needs no other skill to run. The one specialised exception is `offshoulder_tight_tee`, kept separately because it holds a proven one-shot prompt and failure-mode list for that single outfit variant; use it only for that variant, this skill for everything else.
 
 Proven 2026-12-03 on shiro's sheet: black bob -> silver-gray bob plus a red leather needle-studded collar, across full-body, face close-ups, 8 expressions, face parts, hair details and other angles. The panel-by-panel method succeeded; whole-section edits did not. The outfit method was proven the same day: removing the white T-shirt so the bustier is worn alone, with a slimmer waist and the navel showing, on the front and back views.
 

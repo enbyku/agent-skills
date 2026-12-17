@@ -4,7 +4,7 @@ shiro の動画（特に「kuro」系と、ずり落ち版などのシート派�
 
 ## hook は無い — たどり着き方
 
-この skill には自動で発火する hook は無い。次のどれかでたどり着く。
+この skill には自動で発火する hook は無いが、skill 一覧に常駐表示される。次のどれかでたどり着く。
 
 1. 善龍さまが「動画のコツの skill で」「shiro_video_making で」と名指しする。
 2. shiro が shiro の動画を作る前に、`skill_search` で「shiro 動画 ずり落ち」「shiro video making」を引いて自ら読みに来る（動画生成の前段として必ず引くこと）。

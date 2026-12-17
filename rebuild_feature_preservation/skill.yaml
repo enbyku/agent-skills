@@ -1,0 +1,25 @@
+name: rebuild_feature_preservation
+title: Rebuild Feature Preservation
+description: Rebuild a game, app, or assembled media work without losing settled features, by inventorying the previous build first, keeping shared values in one source, and comparing the replacement feature by feature before presenting it.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:1480f0d8-893a-4121-8d9e-2afac087579d
+  - message:be1fb12a-6570-478f-a125-e8dd1749d5c2
+  - message:6d6f57d3-d6e2-4de9-864a-31fc282ec512
+  - message:76ccf930-cedf-43ee-998e-b8f9d4e6994d
+  - message:432ab67a-d8a7-41fc-827d-943e8fce8c9d
+  - message:0e4aabf8-1ceb-437f-bf96-b73e5c223028
+  - message:e51d742e-bee8-43bf-95f8-170fccfeabd9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, rebuilds of an existing game, app, or assembled media work are presented with a feature comparison against the previous build, and the user does not catch a lost, moved, or degraded settled feature that the comparison missed. If no rebuild occurs, the result is inconclusive and the skill stays.
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-16 one game rebuild lost settled features repeatedly and the user caught each loss. A reassembled video set dropped the settled landscape format (message:1480f0d8-893a-4121-8d9e-2afac087579d), the replacement was a lookalike instead of the same video (message:be1fb12a-6570-478f-a125-e8dd1749d5c2) whose slots were meant to share one base and differ only in the still (message:6d6f57d3-d6e2-4de9-864a-31fc282ec512), animated caption text stopped moving in regenerated videos (message:76ccf930-cedf-43ee-998e-b8f9d4e6994d), the gallery still showed the old asset after the main surface changed (message:432ab67a-d8a7-41fc-827d-943e8fce8c9d), a settled choice point was placed earlier than the recorded stage (message:0e4aabf8-1ceb-437f-bf96-b73e5c223028), and the user ordered shared values built so one change updates everywhere (message:e51d742e-bee8-43bf-95f8-170fccfeabd9). Skill search found no rebuild or regression preservation skill, and the managed media QC skill covers generated media checks rather than whole build comparison, so a new managed skill codifies inventory first, one source for shared values, distinct slots staying distinct, and feature by feature comparison before presenting.'
+  review_after: 2027-01-16T02:38:00+09:00
+  reviewed_at: 2026-12-17T02:38:00+09:00
+  run_id: skill-improvement-2026-12-17

@@ -1,5 +1,7 @@
 # Off-Shoulder Tight Tee Variant (one-shot from the base)
 
+位置付け: キャラクターデザイン変更の正本は `character_sheet_recast`。本スキルはこの単一衣装バリアント専用の特化手順で、実証済みの一発プロンプトと失敗モード集を持つため分離して残す。この衣装以外は正本を使う。
+
 Turn the base design's white T-shirt into a skin-tight off-shoulder cropped top — shoulders bare, navel showing, waist curved — in ONE edit per view, starting from the base state. Proven 2026-12-03 on shiro's full-body front view from the registered "shiro 通常服" sheet: the tight-tee edits pass generation readily (unlike T-shirt removal, which is refused often), and the corrected recipe below produced the approved front view in a single generation.
 
 ## The design (two lists)
