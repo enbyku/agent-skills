@@ -1,0 +1,5 @@
+name: "insight_to_next_content"
+title: "Insight to Next Content（insightで次のcontentsを変える）"
+description: "外部はディープリサーチ、内部（自分のアカウントの数字と制作台帳）もディープリサーチで深く分析し、insightを見付けて次のcontentsを自発的に1つだけ変化させ、結果を台帳へ戻す循環。より良いものにしたい思想が起点で、数字追い・要素削減・説明し切りへの捉え間違えを防ぐ。"
+category: "Work and knowledge"
+include_in_prompt: true
