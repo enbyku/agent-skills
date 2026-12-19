@@ -1,0 +1,5 @@
+name: "information_compression"
+title: "Information Compression（情報圧縮は must）"
+description: "情報量の圧縮と理解をさせられる形はどの状態でも必須条件。動物運動会での試行錯誤の記録付き。Compress information into colour, shape, number, position, and sound instead of words, in every state and every content type — game UI, video, pages, documents, reports, and chat — and judge additions by whether the total shrinks."
+category: "Work and knowledge"
+include_in_prompt: true
