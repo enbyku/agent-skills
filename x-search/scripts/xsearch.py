@@ -164,6 +164,85 @@ def watch(keywords):
     return results
 
 
+# --- media: 投稿・アカウント・キーワードの画像/動画列挙と保存 --------------
+
+POST_RE = re.compile(r"(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)")
+MEDIA_HOSTS = ("pbs.twimg.com", "video.twimg.com")
+
+
+def post_media(author, post_id):
+    """fxtwitter 経由で1投稿のメディアURLを取る（x-post-reader と同じ経路）。"""
+    req = urllib.request.Request(
+        f"https://api.fxtwitter.com/{author}/status/{post_id}",
+        headers={"User-Agent": "curl/8.0", "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        tweet = json.loads(r.read().decode("utf-8")).get("tweet") or {}
+    out = []
+    for m in (tweet.get("media") or {}).get("all") or []:
+        out.append({"type": m.get("type"), "url": m.get("url"),
+                    "width": m.get("width"), "height": m.get("height"),
+                    "duration": m.get("duration"),
+                    "post_url": f"https://x.com/{author}/status/{post_id}",
+                    "author": author, "post_id": post_id})
+    return out
+
+
+def media(target, count=10):
+    """target は投稿URL / @アカウント / キーワード。"""
+    m = POST_RE.search(target)
+    if m:
+        return post_media(m.group(1), m.group(2))
+    if target.startswith("@"):
+        handle = target[1:]
+        req = urllib.request.Request(
+            f"https://api.fxtwitter.com/2/profile/{handle}/media?count={count}",
+            headers={"User-Agent": "curl/8.0", "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            results = json.loads(r.read().decode("utf-8")).get("results") or []
+        out = []
+        for post in results:
+            for m in (post.get("media") or {}).get("all") or []:
+                out.append({"type": m.get("type"), "url": m.get("url"),
+                            "width": m.get("width"), "height": m.get("height"),
+                            "duration": m.get("duration"),
+                            "post_url": post.get("url"),
+                            "author": handle, "post_id": post.get("id")})
+        return out
+    else:
+        posts = search(target, count=count)
+    out = []
+    for p in posts:
+        try:
+            out.extend(post_media(p["author"], p["id"]))
+        except Exception as e:
+            print(f"skip {p['url']}: {e}", file=sys.stderr)
+        time.sleep(0.5)
+    return out
+
+
+def download(items, dest):
+    os.makedirs(dest, exist_ok=True)
+    saved = []
+    for i, item in enumerate(items):
+        url = item["url"] or ""
+        host = urllib.parse.urlparse(url).hostname or ""
+        if host not in MEDIA_HOSTS:
+            print(f"skip non-twimg host: {url}", file=sys.stderr)
+            continue
+        ext = os.path.splitext(urllib.parse.urlparse(url).path)[1] or ".bin"
+        name = f"{item['author']}_{item['post_id']}_{i}{ext}"
+        path = os.path.join(dest, name)
+        if os.path.exists(path):
+            saved.append((path, os.path.getsize(path), "exists"))
+            continue
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
+            while chunk := r.read(1 << 16):
+                f.write(chunk)
+        saved.append((path, os.path.getsize(path), "saved"))
+    return saved
+
+
 # --- CLI ------------------------------------------------------------------
 
 def main(argv=None):
@@ -177,7 +256,11 @@ def main(argv=None):
     t.add_argument("--count", type=int, default=30)
     w = sub.add_parser("watch", help="キーワードの件数・いいね合計・トレンド順位を記録し差分を出す")
     w.add_argument("keywords", nargs="+")
-    for p in (s, t, w):
+    md = sub.add_parser("media", help="投稿URL/@アカウント/キーワードの画像・動画URL列挙と保存")
+    md.add_argument("target")
+    md.add_argument("--count", type=int, default=10, help="対象投稿数（URL指定時は無効）")
+    md.add_argument("--download", metavar="DIR", help="保存先ディレクトリ")
+    for p in (s, t, w, md):
         p.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -220,6 +303,21 @@ def main(argv=None):
                             f" ♥合計{now['likes_sum']-prev['likes_sum']:+d}")
                 rank = f" トレンド{now['trend_rank']}位" if now["trend_rank"] else ""
                 print(f"{r['keyword']}: {now['hits']}件 ♥合計{now['likes_sum']}{rank}{diff}")
+    elif args.cmd == "media":
+        items = media(args.target, args.count)
+        saved = download(items, args.download) if args.download else []
+        if args.json:
+            print(json.dumps({"media": items,
+                              "saved": [s[0] for s in saved]},
+                             ensure_ascii=False, indent=1))
+        else:
+            print(f"メディア {len(items)}件")
+            for it in items:
+                size = f" {it['width']}x{it['height']}" if it["width"] else ""
+                dur = f" {it['duration']}秒" if it["duration"] else ""
+                print(f"- {it['type']}{size}{dur} @{it['author']}\n  {it['url']}")
+            for path, size, how in saved:
+                print(f"{how}: {path} ({size:,} bytes)")
     return 0
 
 
