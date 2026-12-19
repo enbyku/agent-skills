@@ -38,3 +38,7 @@ python3 ~/workspace/custom-skills/x-search/scripts/xsearch.py media "Roblox" --c
 - Yahooリアルタイム検索のHTML構造に依存する。0件が続いたら構造変化を疑い、まず生HTMLを確認する。
 - 件数は1ページ目で拾えた投稿数で、X全体の総件数ではない。watch の差分は同じ取り方同士の比較として読む。
 - 投稿の全文・返信・スレッドが要る時は、search で得たURLを x-post-reader へ渡す。
+
+## muse-xkit を入れなかった実測根拠（2026-12-19）
+
+Jonnyhlkw/muse-xkit（約4,900行）を全文監査して試しに入れた結果、このVMの出口IPでは検索の全経路が遮断・レート制限された（DuckDuckGo bot判定、Nitter 429/壁、Exa・Tavily・You.com 429、FxEmbed検索 503）。トレンドとコメント取得は動いたが、本体の検索合算が空振りのため、自作の本スキルへ置き換えて muse-xkit は削除した。検索語を複数第三者へ並行送信する設計も、送り先を Yahoo 1か所に絞る本スキルの方が上。x-post-reader はURL読み取りで実測2.4秒・返信全量取得と勝っているため併存する。
