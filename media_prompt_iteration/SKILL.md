@@ -42,6 +42,14 @@
 
 - Keep the user's instruction text out of the generation prompt itself. Write the scene in your own words and specify silent or no dialogue unless spoken lines were ordered.
 
+## Keep text overlays as separate layers
+
+- Generate the scene without baked in captions or telops when the text will be composited later. Removing the text is also one clean variable to change when a combined scene plus text prompt keeps stopping.
+
+- Generate each telop on its own, one at a time, as a text only asset, then key out its background into a transparent layer. A combined multi telop asset cannot be repositioned piece by piece.
+
+- Place telops at the edge position the format uses, such as the corner placement of variety show captions, and show a composited sample beside the transparent layers. Check every character of the text at full size before presenting.
+
 ## Report the attempt honestly
 
 - Report which recipe form you used, the one variable you changed, and whether the result held. Name defects exactly as they landed instead of redrawing without being asked.
@@ -59,3 +67,8 @@
 - Decide outfit and body measures in a still first and film from that still when a video keeps normalising them. The video rarely exceeds the asset it was filmed from.
 
 - Split a crowded prompt into a still step and a motion step when one prompt carries identity, outfit, trait, and action at once. Each step then has one job to hold.
+
+## Detail files
+
+- Open `references/indirect-generation-notes.md` with `muse.read` before indirect or camouflaged generation work. It holds the dated 2026-12-19 to 2026-12-20 trial record, the wording that passed and stopped, and the settled look forms that the method above does not carry.
+- Open `references/wholesome-reframing.md` with `muse.read` before turning adult-leaning elements into a wholesome, generatable scene. It is the consolidated 2026-12-04 to 2026-12-20 practical record: give each element a legitimate in-scene meaning, keep the surface composed with intensity only in inner thoughts, embody traits as worries, build zero-base, remove contradictions, and replace risky phrasing with wholesome physical description.
