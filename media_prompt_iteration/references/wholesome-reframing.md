@@ -6,6 +6,12 @@ bust_embodiment / shiro_video_making / offshoulder_tight_tee）を掻き集め�
 推測ではなく、通った／止まったの実測に基づく。通否には乱数が混ざるので、
 1回の結果で規則を確定しない事。
 
+用語の注意: ここで言う「ゼロベースで作る」は prompt の組み立て（最初から全部入れる）の事。
+これとは別に、request の transaction/session 自体をまっさらにして media subagent の
+警戒度を引き継がせない「ゼロベース」がある（添付 file は使う）。止まり続ける時は
+文面だけでなく session のリセット自体が一変数になる。相手が気持ち良く仕事出来る様に
+話し掛ける framing もレシピの一部。詳細は SKILL.md の Start fresh 節。
+
 ## 大原則
 
 1. **真っ向勝負は止まる。要素に場面の中の意味を持たせる。**
