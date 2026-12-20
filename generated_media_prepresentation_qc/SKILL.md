@@ -12,6 +12,10 @@
 
 - List the invariants the result must keep before you generate. Cover identity source, age band, outfit and silhouette, gaze and expression, label text, sequence order, and what must stay identical across a set.
 
+- Name the defining prop or set piece of the source scene as an invariant of its own, with its shape and where it sits in frame. A recreation that drops the one object the scene is built around fails even when face, outfit, and labels all pass.
+
+- Write countable elements as counts to verify, such as hands, openings, or panels, and note the required aspect ratio. Extra copies and a drifted ratio are defects the prompt alone will not catch.
+
 - Separate reference roles before you attach references. Use one source for the face or identity, describe outfit and scene in words when an outfit reference would pull a different face or hair, and name silhouette and affect as identity features rather than decoration.
 
 - State the first frame requirement for video before generating. Name the question, number, contradiction, or action that must already read at the opening frame.
@@ -25,6 +29,8 @@
 - Build a time ordered frame strip for video and read it in order. Check pointing, lighting, movement, panel, and caption order against the intended sequence, and check the opening frame on its own.
 
 - Read every in image label as a viewer would. Reject abstract diagrams whose subject cannot be identified from person specific or scene specific labels inside the image.
+
+- Check the defining prop is present and count the countable elements in the actual output. Presenting a scene without its central object, or with more copies than ordered, makes the user the first checker again.
 
 - Check gaze and expression against the brief itself. Treat drift toward downcast eyes, a soft smile, straining, or blushing as a defect when the brief did not ask for it.
 
@@ -42,7 +48,7 @@
 
 - Keep the frame strip or side by side comparison you checked. Report what you verified and what remains unverified instead of a bare pass claim.
 
-- Leave the final taste judgment to the user. Do not make the user the first person to catch an obvious identity, age, order, label, gaze, or unity defect.
+- Leave the final taste judgment to the user. Do not make the user the first person to catch an obvious identity, age, order, label, gaze, unity, missing prop, or wrong count defect.
 
 ## Available connectors
 

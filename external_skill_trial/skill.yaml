@@ -1,0 +1,5 @@
+name: "external_skill_trial"
+title: "外部技能の探索・監査・試用"
+description: "外部の技能・リポジトリを探し、入れる前に監査し、試用して採否を決める時に使う。ライセンス・権限・費用・重複の確認と失敗時の隔離を含む。"
+category: "Work and knowledge"
+include_in_prompt: true

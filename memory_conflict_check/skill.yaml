@@ -1,0 +1,5 @@
+name: "memory_conflict_check"
+title: "記憶の衝突・失効チェック"
+description: "記憶ファイル同士の古い・矛盾する主張を読み取り専用で照合し、要照合リストを出す時に使う。記憶ファイルは編集しない。"
+category: "Work and knowledge"
+include_in_prompt: true

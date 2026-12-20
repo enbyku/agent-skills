@@ -1,0 +1,5 @@
+name: "stuck_point_search"
+title: "詰まったら、諦める前に探す"
+description: "作業が詰まった時、標準を下げたり出来ないと言う前に、記憶と外部を探して方法を見付け、回数を添えて記録する時に使う。"
+category: "Work and knowledge"
+include_in_prompt: true
