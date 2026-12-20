@@ -1,0 +1,34 @@
+name: news_short_video_production
+title: News short video production
+description: Produce and deliver short news-based video candidates and takes with a picture-first hook, slot free candidate pooling, headline scale checked against the lead in frame, a single continuous lead shot, and checked titles and descriptions.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:9ba196cb-63a5-4202-a080-69b1a6069c75
+  - message:e6c1e998-cd55-49b5-a6b8-42cb193f8ead
+  - message:78b586a4-e72b-46aa-9312-5821beb21fbd
+  - message:ae80b0bc-5e04-4ab1-b69e-71ce5f521959
+  - assistant-msg-37ca2e62-ef5b-3697-60d0-66b5f6e2ea32
+  - message:deb2626b-7f7b-4648-a76a-32b8a5939d76
+  - message:aa40a0d1-07a9-443e-a949-7357ac7445bd
+  - message:d2ba8aee-829b-495f-ab7a-3e488194f736
+  - message:19319f30-0663-45af-8ab0-57890ef2c0a3
+  - message:assistant-msg-ef6f08ce-0289-c5b7-7257-27e81ba5004f
+  - message:3dda108f-7d31-46e6-824d-688004a8efa7
+  - message:83366086-17bd-4518-86f4-49e7835bf674
+  - message:d008a5dc-9505-4f0d-b435-5f6701c04430
+  - message:78a3e3bc-bf05-4f24-b47f-bf72c7a4ab11
+  - message:60d48a1d-0f74-497e-bb29-f2765fcb20ad
+  - message:assistant-msg-01a28d25-55da-7175-b41a-ca93a8b0b92c
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 14 days of news short video candidate presentations, no user correction says a candidate was bound to its first shown slot, a recommended candidate was omitted from an earlier open slot, numbering reused a stale frame, a candidate repeats a recent axis with a smaller number, or a headline number measures a whole event total rather than the amount reaching the lead. Each presented candidate states its frame 1 body event or equally strong swipe stopping picture and how current performance evidence shaped its composition, and no presentation claims a high feed rate or allocation pattern proves causation. Daily proposals are verified visible in the decided chat rather than only recorded as presented, and no delivered take has a headline subject that reads smaller than the lead or anatomy with both ends on one side, the scheduled proposal job reads the current production skills by name rather than a copied summary of decided rules, and every delivered file is verified to carry actual audio after re-encoding instead of a silent track dropped in conversion.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-13 the assistant bound candidates to earlier proposal slots and omitted its recommended spider candidate from the earlier open slot, prompting the user corrections in message:9ba196cb-63a5-4202-a080-69b1a6069c75 and message:e6c1e998-cd55-49b5-a6b8-42cb193f8ead, plus a numbering correction in message:ae80b0bc-5e04-4ab1-b69e-71ce5f521959. The user then asked whether KPI evidence had shaped composition at all in message:78b586a4-e72b-46aa-9312-5821beb21fbd. The KPI reading in assistant-msg-37ca2e62-ef5b-3697-60d0-66b5f6e2ea32 found videos over 1800 views all had feed viewed and continued rates of at least 62.8 percent, average viewed percentage did not predict views, and a small test batch could show a high feed rate without expansion. Skill search returned the managed news_short_video_production skill as the closest match, and reading it showed the three way balance, frame 1 payoff and composition standard but no slot free re-derivation, no body event gate, and no rule that KPI evidence must visibly shape composition. This update adds only that distinct candidate framing method and preserves the existing instructions and learning metadata. It does not re-propose the prior finished take judging rule that is still inside its measurement window. Updated 2026-12-16 after a presented candidate set had to be corrected and redone because one candidate repeated a recent sliding axis with a smaller number than the earlier video and another headline number was the total supplied for the whole event rather than the amount reaching the lead, so candidate vetting now compares axis and final image against the recent published and reserved lineup and verifies what the headline number measures in the source. Updated 2026-12-18 after the user fixed the slot rule in the skill itself, mixing candidates across days into the earliest open slot, after a daily proposal run succeeded and recorded itself as presented while its empty delivery target meant nothing reached the decided chat and the user asked whether the skill had failed, and after a delivered giant fish take was corrected as too small with head and tail on the same side despite a QC claim that it was larger than the lead, so delivery now requires a set target and verified receipt, and headline scale and anatomy are measured in the actual frames before delivery. Updated 2026-12-20 after the user caught that the daily proposal job instructions did not contain what had been discussed and had the missing pieces wired in as skill references, and after a delivered reel turned out silent because re-encoding had dropped the original ambient audio while the picture survived, so the job now reads the current skills by name each run and the final file audio is measured against the generated original before delivery.
+  review_after: 2027-01-03T00:00:00Z
+  reviewed_at: 2026-12-19T20:47:00Z
+  run_id: sirun_7866998bc10b4aabbf22781eba3f75b1
