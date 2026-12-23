@@ -24,9 +24,17 @@
 
 ## 送り方
 
-- プロンプトに「動画」という言葉が含まれていれば media.generate_video へ、
-  含まれていなければ media.generate_image へ回す（2026-12-12 善龍さま指示。
-  静止画と動画の書き分けは送り手のプロンプトが決める）。
+- プロンプトに「動画」という言葉が含まれていれば動画、含まれていなければ
+  静止画（2026-12-12 善龍さま指示。書き分けは送り手のプロンプトが決める）。
+  静止画は media.generate_image へそのまま回す。
+- 動画の経路（2026-12-24 変更）: フック／定期実行の文脈では動画生成が
+  403 `scheduled_video_not_available` で止まる（2026-12-21・23 IG定期、
+  2026-12-24 Discordフックで実測。12月12・15日はフック動画が通っていた）。
+  そのため Discord フック側では media.generate_video を呼ばず、
+  `~/workspace/img-direct/video_queue/<message_id>.json` へ依頼全文・添付・
+  受付時刻を status:"queued" で積み、Discord へ受付返信だけを返す。
+  生成は対話チャットで善龍さまの実行指示を受けてから行う（下記「動画キューの実行」）。
+  「チャットで頼めば作れます」と約束しない（週次上限は別の門）。
 - 送信は1回。依頼1件につき絵／動画1つ。
 - 継続性は原則付けない（毎回新規）。プロンプトが前回の絵への言及
   （「さっきの」「続き」等）を含む場合だけ、
@@ -67,6 +75,23 @@
   （Authorization ヘッダーに `Bot <token>` 形式で保存、2026-12-12 登録済み）。
   poller は surrogate だけを扱い、token 本体は読めない。
   詳細は `~/workspace/custom-connectors/custom.discord/CONNECTOR.md`。
+
+## 動画キューの実行（対話チャット側、2026-12-24 追加）
+
+- 善龍さまがチャットで動画キューの実行を指示したら、
+  `~/workspace/img-direct/video_queue/` の最古の queued を1件取り出す
+  （件数を指定されたらその件数）。
+- content から合図 `muse` と `--attach ...` 指定だけを取り除き、残りの
+  プロンプトを一字も変えず media.generate_video へ渡す。attachments の
+  local_path が有れば開始フレーム／参照として一緒に渡す。
+  添付が無いのにプロンプトが添付シートに言及している場合は、その旨を
+  善龍さまへ伝えてから進める（勝手に別シートを当てない）。
+- 出来た動画はフレームを抜いて目で確認し、outbox JSON
+  （content / image_path に動画パス / reply_to_message_id）で
+  元の Discord 書き込みへ返信投稿する。state.json を更新し、キュー
+  ファイルは status:"done" にして `video_done/` へ移す。
+- 生成が止まった場合（週次上限等）は、キューを残したまま理由を
+  Discord とチャットの両方へ正直に報告する。プロンプトを盛って再送しない。
 
 ## 添付画像の参照（2026-12-12 実装）
 
