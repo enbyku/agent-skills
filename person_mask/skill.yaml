@@ -1,5 +1,5 @@
 name: "person_mask"
 title: "Person Mask"
-description: "Make a clean human-shaped mask and cutout of the person in an image with a rembg-based CLI: fills holes, drops specks, never blur-relevels the alpha (that eats thin parts). Keywords: 人型マスク, 切り抜き, セグメンテーション, rembg, u2net_human_seg, cutout, person mask."
+description: "Make a clean human-shaped mask, cutout and greenback of the person in an image with a rembg-based CLI: isnet-general-use by default so held props (microphone) survive, u2net_human_seg only for person-only shape, soft alpha kept, enclosed-gap background patches cleared by colour rule, never blur-relevels the alpha (that eats thin parts). Keywords: 人型マスク, 切り抜き, グリーンバック, 抜き色, セグメンテーション, rembg, isnet-general-use, u2net_human_seg, cutout, greenback, person mask."
 category: "Work and knowledge"
 include_in_prompt: false
